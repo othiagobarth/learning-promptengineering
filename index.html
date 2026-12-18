@@ -33,6 +33,29 @@
   .bloco small { text-transform:uppercase; font-size:.75rem; letter-spacing:.1em; }
   .coracao { position:fixed; top:-40px; font-size:24px; pointer-events:none; animation:cai linear forwards; z-index:9; }
   @keyframes cai { to { transform:translateY(110vh) rotate(360deg); } }
+  .faq { width:100%; max-width:420px; }
+  .faq > summary { list-style:none; cursor:pointer; font-weight:700; font-size:1.1rem; background:#fff; color:var(--texto); border:3px solid var(--rosa2); border-radius:16px; padding:14px 20px; }
+  .faq > summary::-webkit-details-marker { display:none; }
+  .faq > summary:focus-visible { outline:3px solid var(--rosa); outline-offset:2px; }
+  .faq[open] > summary { background:var(--rosa); border-color:var(--rosa); color:#fff; }
+  .faq dl { margin-top:12px; background:#fff; border-radius:16px; padding:18px 20px; text-align:left; line-height:1.5; box-shadow:0 10px 30px rgba(255,77,121,.2); }
+  .faq dt { font-weight:700; color:var(--rosa); }
+  .faq dd { margin:4px 0 0; }
+  .faq dd + dt { margin-top:16px; padding-top:16px; border-top:2px dashed var(--rosa2); }
+  .envelope { font-size:4rem; }
+  /* celular: a primeira seção cabe na tela, inclusive com as perguntas abertas */
+  @media (max-width:500px) {
+    body, section { min-height:100vh; min-height:100dvh; }
+    #s1 { padding:10px 14px; gap:10px; }
+    #s1 .envelope { font-size:2.2rem; line-height:1.2; }
+    #s1 h1 { font-size:1.3rem; }
+    #s1 .cartao { font-size:.95rem; line-height:1.55; padding:8px 14px; border-radius:16px; }
+    #s1 button { font-size:1.05rem; padding:9px 28px; }
+    #s1 .faq > summary { font-size:1rem; padding:8px 16px; }
+    #s1 .faq dl { margin-top:8px; padding:10px 14px; font-size:.95rem; line-height:1.4; }
+    #s1 .faq dd + dt { margin-top:8px; padding-top:8px; }
+    #s1:has(.faq[open]) .envelope { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -41,7 +64,7 @@
 
 <!-- 1: convite -->
 <section id="s1" class="ativa">
-  <div style="font-size:4rem">💌</div>
+  <div class="envelope">💌</div>
   <h1>Você está sendo convidada para jantar com seu lindo namorado este domingo 😎</h1>
   <div class="cartao">
     📍 <b>Local:</b> Onde você quiser<br>
@@ -49,6 +72,15 @@
     🍕 <b>Comida:</b> O que você mais gostar
   </div>
   <button class="principal" onclick="ir('s2')">Continuar →</button>
+  <details class="faq">
+    <summary>Perguntas frequentes</summary>
+    <dl>
+      <dt>Por que deveria ir?</dt>
+      <dd>Porque você ama seu namorado.</dd>
+      <dt>Quais são os benefícios de ir?</dt>
+      <dd>Passar tempo com a pessoa mais legal que você já conheceu.</dd>
+    </dl>
+  </details>
 </section>
 
 <!-- 2: pedido -->
